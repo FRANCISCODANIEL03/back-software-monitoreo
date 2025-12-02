@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente de Soporte</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <div id="container">
+        <div id="nav">
+            <button class="tab-button active" data-tab="chat">Chat</button>
+            <button class="tab-button" data-tab="upload">Subir Archivos</button>
+            <button class="tab-button" data-tab="monitor">Monitor</button>
+        </div>
+
+        <div id="chat" class="tab-content active">
+            <div id="chat-header">
+                <h3>Chat de Soporte Técnico</h3>
+                <div id="status">Conectando...</div>
+            </div>
+            <div id="chat-messages"></div>
+            <div id="chat-input">
+                <input type="text" id="message-input" placeholder="Escribe un mensaje...">
+                <button id="send-button">Enviar</button>
+            </div>
+        </div>
+
+        <div id="upload" class="tab-content">
+            <div id="upload-header">
+                <h3>Enviar Archivos al Servidor</h3>
+            </div>
+            <div id="upload-body">
+                <p>Selecciona un archivo para enviarlo al administrador.</p>
+                <input type="file" id="file-input" />
+                <button id="upload-button">Subir Archivo</button>
+                <div id="upload-status"></div>
+            </div>
+        </div>
+        
+        <div id="monitor" class="tab-content">
+            <div id="monitor-header">
+                <h3>Solicitar Pantalla</h3>
+            </div>
+            <div id="monitor-body">
+                <p style="color: #99aab5; text-align: center; margin-bottom: 20px;">
+                    Solicita ver la pantalla del administrador en tiempo real.
+                </p>
+                <button id="request-stream-button">Solicitar Ver Pantalla</button>
+                <div id="monitor-request-status" style="margin-top: 15px; color: #7289da; text-align: center;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fullscreen-overlay" style="display: none;">
+        <div id="overlay-controls">
+            <span style="color: white; font-weight: bold;">🖥️ Viendo pantalla del Servidor</span>
+            <button id="close-stream-button">Detener Transmisión ✖</button>
+        </div>
+        
+        <div id="stream-container-fullscreen">
+            <img id="stream-image" src="" alt="Cargando transmisión..." />
+            </div>
+    </div>
+
+    </div>
+
+    <div id="lock-screen-overlay" style="display: none;">
+        <svg class="big-lock-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" d="M12 1.5a5.25 5.25 0 00-5.25 5.25v3a3 3 0 00-3 3v6.75a3 3 0 003 3h10.5a3 3 0 003-3v-6.75a3 3 0 00-3-3v-3c0-2.9-2.35-5.25-5.25-5.25zm3.75 8.25v-3a3.75 3.75 0 10-7.5 0v3h7.5z" clip-rule="evenodd" />
+        </svg>
+        <h2>Entrada Bloqueada por el Administrador</h2>
+        <p>El teclado y el mouse han sido deshabilitados temporalmente.</p>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
