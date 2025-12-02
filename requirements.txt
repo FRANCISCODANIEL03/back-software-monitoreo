@@ -1,0 +1,27 @@
+# Sistema de Administración Remota - Dependencias Python
+# Instalar: pip install -r requirements.txt
+
+# FastAPI y servidor
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# WebSockets
+websockets==12.0
+
+# Imágenes y captura de pantalla
+pillow==10.1.0
+
+# Control de teclado/mouse
+pynput==1.7.6
+
+# Información del sistema
+psutil==5.9.6
+
+# Validación de datos
+pydantic==2.5.0
+
+# Multipart (para subida de archivos)
+python-multipart==0.0.6
+
+# Opcional: Para variables de entorno
+python-dotenv==1.0.0
